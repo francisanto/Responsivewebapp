@@ -1,0 +1,20 @@
+name: Auto-Approve Pull Requests
+
+on:
+  pull_request_target:
+    types: [opened, labeled]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  auto-approve:
+    runs-on: ubuntu-latest
+    if: contains(github.event.pull_request.labels.*.name, 'auto-approve')
+    steps:
+      - name: Auto-approve PR
+        uses: peter-evans/approve-pull-request@v4
+        with:
+          pull-request-number: ${{ github.event.pull_request.number }}
+          body: 'Automatically approved by workflow.'
+          event-type: APPROVE
